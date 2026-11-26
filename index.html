@@ -1,14 +1,51 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>ODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="MonStyle.css" rel="stylesheet" type="text/css"/>
-    </head>
-    <body>
-        <div>
-            <img src="images/logo.png" alt=""/>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Page 1</title>
+</head>
+<body>
+    <section class="carrousel">
+        <div class="carousel-track">
+            <div class="carousel-item active">
+                <img src="Images/chernobyle.jpg" alt="Chernobyl">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/marty_supreme.jpg" alt="Marty Supreme">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/primetime.jpg" alt="Primetime">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/scarface.jpg" alt="Scarface">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/se7en.jpg" alt="Se7en">
+            </div>
+            <div class="carousel-item">
+                <img src="Images/Truman_show.jpg" alt="Truman Show">
+            </div>
         </div>
-    </body>
+
+        <button class="carousel-btn prev" onclick="moveCarousel(-1)"><i
+                class="fa-solid fa-arrow-left-long"></i></button>
+        <button class="carousel-btn next" onclick="moveCarousel(1)"><i class="fa-solid fa-arrow-right"></i></button>
+    </section>
+
+    <div class="film-info">
+        <h1 id="film-title"></h1>
+        <div class="film-details">
+            <span id="film-year"></span>
+            <span id="film-genre"></span>
+            <span id="film-rating"></span>
+        </div>
+        <p id="film-director"></p>
+
+        <p id="film-description"></p>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
 </html>

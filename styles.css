@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111225;
+    width: 100vw;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -100px;
+    background: radial-gradient(
+        ellipse at 50% 30%,
+        var(--film-color, #111225) 0%,
+        transparent 70%
+    );
+    filter: blur(100px);
+    opacity: 0.45;
+    z-index: -1;
+    transition: opacity 0.8s ease;
+}
+
+.carrousel {
+    width: 100%;
+    height: 60vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transition: transform 0.5s ease;
+}
+
+.carousel-item {
+    width: 300px;
+    height: 450px;
+    flex-shrink: 0;
+    opacity: 0.35;
+    transform: scale(0.85);
+    transition: 0.4s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.carousel-item.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background-color: #252642;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev {
+    left: calc(50% - 200px);
+}
+
+.next {
+    left: calc(50% + 155px);
+}
+
+.carousel-btn:hover {
+    background-color: #38395f;
+}
+
+.film-info {
+    position: absolute;
+    top: 63%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+    color: white;
+    transition: opacity 0.3s ease;
+}
+
+.film-info h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.film-details {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+#film-rating {
+    color: #f5c518;
+}
+
+#film-director {
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+#film-description {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 600px;
+    margin: auto;
+}
+
+.film-info.fade {
+    opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .film-info {
+        top: 62%;
+        width: 90%;
+    }
+
+    .film-info h1 {
+        font-size: 24px;
+    }
+
+    .film-details {
+        gap: 10px;
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    #film-description {
+        font-size: 14px;
+    }
+}
