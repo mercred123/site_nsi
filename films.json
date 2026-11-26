@@ -52,5 +52,23 @@
         "realisateur": "John Doe",
         "description": "résumé du film",
         "main-color": "#52b3dd"
+    },
+    {
+        "titre": "Heart of the Beast",
+        "annee": 2026,
+        "genre": "genre",
+        "note": "10/10",
+        "realisateur": "John Doe",
+        "description": "résumé du film",
+        "main-color": "#3d5f45"
+    },
+    {
+        "titre": "Backrooms",
+        "annee": 2026,
+        "genre": "genre",
+        "note": "10/10",
+        "realisateur": "John Doe",
+        "description": "résumé du film",
+        "main-color": "#ad9d3b"
     }
 ]
