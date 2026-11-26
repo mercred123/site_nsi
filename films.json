@@ -70,5 +70,14 @@
         "realisateur": "John Doe",
         "description": "résumé du film",
         "main-color": "#ad9d3b"
+    },
+    {
+        "titre": "Avengers Doomsday",
+        "annee": 2026,
+        "genre": "genre",
+        "note": "10/10",
+        "realisateur": "John Doe",
+        "description": "résumé du film",
+        "main-color": "#132819"
     }
 ]
