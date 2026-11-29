@@ -5,10 +5,46 @@ let infoTimeout = null;
 let transitionTimeout = null;
 let isTransitioning = false;
 let infoVersion = 0;
+let touchStartX = 0;
+let touchStartY = 0;
 
+const carousel = document.querySelector(".carrousel");
 const track = document.querySelector(".carousel-track");
 const cloneCount = 3;
 const TRANSITION_FALLBACK = 800;
+
+if (carousel) {
+  carousel.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStartX = event.changedTouches[0].screenX;
+      touchStartY = event.changedTouches[0].screenY;
+    },
+    { passive: true }
+  );
+
+  carousel.addEventListener(
+    "touchend",
+    (event) => {
+      const touchEndX = event.changedTouches[0].screenX;
+      const touchEndY = event.changedTouches[0].screenY;
+
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      if (Math.abs(diffX) < 50 || Math.abs(diffX) < Math.abs(diffY)) {
+        return;
+      }
+
+      if (diffX > 0) {
+        moveCarousel(1);
+      } else {
+        moveCarousel(-1);
+      }
+    },
+    { passive: true }
+  );
+}
 
 async function loadFilms() {
   try {
