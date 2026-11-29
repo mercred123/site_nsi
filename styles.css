@@ -197,7 +197,7 @@ body::before {
 
 #film-title {
   color: #fff;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   font-size: 40px;
   font-family: "BBHBogle", sans-serif;
 }
@@ -365,9 +365,14 @@ body::before {
   }
 
   .film-details {
-    gap: 8px 14px;
-    font-size: 13px;
-    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
   }
 
   #film-director {
@@ -380,6 +385,27 @@ body::before {
     line-height: 1.65;
     max-width: 100%;
   }
+}
+
+#film-letterboxd-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#film-letterboxd-link:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+#film-letterboxd-link img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
 }
 
 @media (max-width: 380px) {

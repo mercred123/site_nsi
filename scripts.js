@@ -10,6 +10,7 @@ let touchStartY = 0;
 
 const carousel = document.querySelector(".carrousel");
 const track = document.querySelector(".carousel-track");
+const letterboxdLink = document.getElementById("film-letterboxd-link");
 const cloneCount = 3;
 const TRANSITION_FALLBACK = 800;
 
@@ -20,7 +21,7 @@ if (carousel) {
       touchStartX = event.changedTouches[0].screenX;
       touchStartY = event.changedTouches[0].screenY;
     },
-    { passive: true }
+    { passive: true },
   );
 
   carousel.addEventListener(
@@ -42,7 +43,7 @@ if (carousel) {
         moveCarousel(-1);
       }
     },
-    { passive: true }
+    { passive: true },
   );
 }
 
@@ -166,6 +167,7 @@ function updateFilmInfo() {
   const info = document.querySelector(".film-info");
   const ratingElement = document.getElementById("film-rating");
   const quoteElement = document.getElementById("film-quote");
+  const letterboxdLink = document.getElementById("film-letterboxd-link");
 
   if (!info || !ratingElement) return;
 
@@ -183,7 +185,9 @@ function updateFilmInfo() {
 
   const rating = parseFloat(rawRating);
 
-  ratingElement.innerHTML = Number.isFinite(rating) ? `<i class="fa-solid fa-star"></i> ${rating}/5` : `<i class="fa-regular fa-star"></i> N/A`;
+  ratingElement.innerHTML = Number.isFinite(rating)
+    ? `<i class="fa-solid fa-star"></i> ${rating}/5`
+    : `<i class="fa-regular fa-star"></i> N/A`;
   ratingElement.classList.remove(
     "excellent",
     "good",
@@ -229,6 +233,18 @@ function updateFilmInfo() {
     }
     if (quoteElement) {
       quoteElement.textContent = film.quote?.trim() || "";
+    }
+
+    if (letterboxdLink) {
+      const url = film["letterboxd-link"];
+
+      if (url && url.startsWith("https://letterboxd.com/")) {
+        letterboxdLink.href = url;
+        letterboxdLink.style.display = "inline-flex";
+      } else {
+        letterboxdLink.href = "#";
+        letterboxdLink.style.display = "none";
+      }
     }
 
     info.classList.remove("fade");
