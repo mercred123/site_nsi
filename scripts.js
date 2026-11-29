@@ -77,8 +77,6 @@ async function loadFilms() {
 }
 
 function generateCarousel() {
-  if (!track || !films.length) return;
-
   track.innerHTML = "";
 
   const actualCloneCount = Math.min(cloneCount, films.length);
@@ -121,25 +119,17 @@ function getCloneCount() {
 function getRealIndex() {
   const count = films.length;
   const clones = getCloneCount();
-  if (!count) return 0;
 
   return (((visualIndex - clones) % count) + count) % count;
 }
 
 function updateCarousel(animate = true) {
-  if (!track) return;
-
   const items = track.querySelectorAll(".carousel-item");
-  if (!items.length || visualIndex < 0 || visualIndex >= items.length) {
-    return;
-  }
 
   items.forEach((item, index) => {
     item.classList.toggle("active", index === visualIndex);
   });
   const currentItem = items[visualIndex];
-
-  if (!currentItem) return;
 
   track.style.transition = animate ? "" : "none";
 
@@ -159,19 +149,13 @@ function updateCarousel(animate = true) {
 }
 
 function updateFilmInfo() {
-  if (!films.length) return;
-
   const film = films[currentIndex];
-
-  if (!film) return;
 
   const info = document.querySelector(".film-info");
   const ratingElement = document.getElementById("film-rating");
   const quoteElement = document.getElementById("film-quote");
   const letterboxdLink = document.getElementById("film-letterboxd-link");
   const youtubeLink = document.getElementById("film-youtube-link");
-
-  if (!info || !ratingElement) return;
 
   clearTimeout(infoTimeout);
   const version = ++infoVersion;
@@ -216,8 +200,6 @@ function updateFilmInfo() {
   info.classList.add("fade");
 
   infoTimeout = setTimeout(() => {
-    if (version !== infoVersion) return;
-
     const title = document.getElementById("film-title");
     const year = document.getElementById("film-year");
     const genre = document.getElementById("film-genre");
@@ -237,29 +219,30 @@ function updateFilmInfo() {
       quoteElement.textContent = film.quote?.trim() || "";
     }
 
-    if (letterboxdLink) {
-      const url = film["letterboxd-link"];
+    const url = film["letterboxd-link"];
 
-      if (url && url.startsWith("https://letterboxd.com/")) {
-        letterboxdLink.href = url;
-        letterboxdLink.style.display = "inline-flex";
-      } else {
-        letterboxdLink.href = "#";
-        letterboxdLink.style.display = "none";
-      }
+    if (url && url.startsWith("https://letterboxd.com/")) {
+      letterboxdLink.href = url;
+      letterboxdLink.style.display = "inline-flex";
+    } else {
+      letterboxdLink.href = "#";
+      letterboxdLink.style.display = "none";
     }
 
-    if (youtubeLink) {
-      const url = film["youtube-link"];
+    const youtubeUrl = film["youtube-link"];
 
-      if (url && (url.startsWith("https://youtu.be/") || url.startsWith("https://www.youtube.com/") || url.startsWith("https://youtube.com/"))) {
-        youtubeLink.href = url;
-        youtubeLink.style.display = "inline-flex";
-        youtubeLink.target = "_blank";
-      } else {
-        youtubeLink.href = "#";
-        youtubeLink.style.display = "none";
-      }
+    if (
+      youtubeUrl &&
+      (youtubeUrl.startsWith("https://youtu.be/") ||
+        youtubeUrl.startsWith("https://www.youtube.com/") ||
+        youtubeUrl.startsWith("https://youtube.com/"))
+    ) {
+      youtubeLink.href = youtubeUrl;
+      youtubeLink.style.display = "inline-flex";
+      youtubeLink.target = "_blank";
+    } else {
+      youtubeLink.href = "#";
+      youtubeLink.style.display = "none";
     }
 
     info.classList.remove("fade");
@@ -281,8 +264,6 @@ function moveCarousel(direction) {
 }
 
 function finishTransition() {
-  if (!isTransitioning || !track) return;
-
   clearTimeout(transitionTimeout);
   const total = films.length;
   const clones = getCloneCount();
