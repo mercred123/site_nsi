@@ -145,9 +145,9 @@ function updateFilmInfo() {
     .replace(",", ".")
     .trim();
 
-  const rating = rawRating === "" ? NaN : Number(rawRating);
+  const rating = parseFloat(rawRating);
 
-  ratingElement.textContent = Number.isFinite(rating) ? `★ ${rating}` : "★ N/A";
+  ratingElement.innerHTML = Number.isFinite(rating) ? `<i class="fa-solid fa-star"></i> ${rating}/5` : `<i class="fa-regular fa-star"></i> N/A`;
   ratingElement.classList.remove(
     "excellent",
     "good",
