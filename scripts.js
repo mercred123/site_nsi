@@ -1,31 +1,109 @@
 let currentIndex = 0;
+let visualIndex = 0;
+let films = [];
+let infoTimeout = null;
+let transitionTimeout = null;
+let isTransitioning = false;
+let infoVersion = 0;
 
 const track = document.querySelector(".carousel-track");
-const items = document.querySelectorAll(".carousel-item");
-
-let films = [];
+const cloneCount = 3;
+const TRANSITION_FALLBACK = 800;
 
 async function loadFilms() {
   try {
     const response = await fetch("films.json");
+
     if (!response.ok) {
-      throw new Error("marche ap");
+      throw new Error(`Erreur HTTP : ${response.status}`);
     }
+    const data = await response.json();
 
-    films = await response.json();
-
-    updateCarousel();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error("Le fichier films.json est vide ou invalide.");
+    }
+    films = data.filter(
+      (film) => film && typeof film === "object" && film.titre,
+    );
+    if (!films.length) {
+      throw new Error("Aucun film valide trouvé.");
+    }
+    generateCarousel();
+    updateCarousel(false);
   } catch (error) {
-    console.error("err", error);
+    console.error(error);
+    if (track) {
+      track.innerHTML = "";
+    }
   }
 }
 
-function updateCarousel() {
-  items.forEach((item, index) => {
-    item.classList.toggle("active", index === currentIndex);
+function generateCarousel() {
+  if (!track || !films.length) return;
+
+  track.innerHTML = "";
+
+  const actualCloneCount = Math.min(cloneCount, films.length);
+  const startClones = films.slice(-actualCloneCount);
+  const endClones = films.slice(0, actualCloneCount);
+  const extendedFilms = [...startClones, ...films, ...endClones];
+
+  extendedFilms.forEach((film, index) => {
+    const item = document.createElement("div");
+    item.classList.add("carousel-item");
+    const isClone =
+      index < actualCloneCount || index >= actualCloneCount + films.length;
+
+    if (isClone) {
+      item.classList.add("clone");
+      item.setAttribute("aria-hidden", "true");
+    }
+    const img = document.createElement("img");
+
+    img.src = `Images/${film.titre}/${film.poster || ""}`;
+    img.alt = film.titre;
+    img.loading = index === actualCloneCount ? "eager" : "lazy";
+    img.onerror = () => {
+      img.classList.add("image-error");
+      console.warn(`pas img ${film.titre}`);
+    };
+
+    item.appendChild(img);
+    track.appendChild(item);
   });
 
-  const currentItem = items[currentIndex];
+  currentIndex = 0;
+  visualIndex = actualCloneCount;
+}
+
+function getCloneCount() {
+  return Math.min(cloneCount, films.length);
+}
+
+function getRealIndex() {
+  const count = films.length;
+  const clones = getCloneCount();
+  if (!count) return 0;
+
+  return (((visualIndex - clones) % count) + count) % count;
+}
+
+function updateCarousel(animate = true) {
+  if (!track) return;
+
+  const items = track.querySelectorAll(".carousel-item");
+  if (!items.length || visualIndex < 0 || visualIndex >= items.length) {
+    return;
+  }
+
+  items.forEach((item, index) => {
+    item.classList.toggle("active", index === visualIndex);
+  });
+  const currentItem = items[visualIndex];
+
+  if (!currentItem) return;
+
+  track.style.transition = animate ? "" : "none";
 
   const offset =
     window.innerWidth / 2 -
@@ -33,8 +111,13 @@ function updateCarousel() {
     currentItem.offsetWidth / 2;
 
   track.style.transform = `translateX(${offset}px) translateY(-50%)`;
-
+  currentIndex = getRealIndex();
   updateFilmInfo();
+
+  if (!animate) {
+    track.offsetHeight;
+    track.style.transition = "";
+  }
 }
 
 function updateFilmInfo() {
@@ -42,17 +125,29 @@ function updateFilmInfo() {
 
   const film = films[currentIndex];
 
-  document.documentElement.style.setProperty(
-    "--film-color",
-    film["main-color"],
-  );
+  if (!film) return;
 
   const info = document.querySelector(".film-info");
   const ratingElement = document.getElementById("film-rating");
+  const quoteElement = document.getElementById("film-quote");
 
-  ratingElement.innerHTML =
-    '<i class="fa-solid fa-ranking-star"></i> ' + film.note;
+  if (!info || !ratingElement) return;
 
+  clearTimeout(infoTimeout);
+  const version = ++infoVersion;
+
+  document.documentElement.style.setProperty(
+    "--film-color",
+    film["main-color"] || "#132819",
+  );
+
+  const rawRating = String(film.note ?? "")
+    .replace(",", ".")
+    .trim();
+
+  const rating = rawRating === "" ? NaN : Number(rawRating);
+
+  ratingElement.textContent = Number.isFinite(rating) ? `★ ${rating}` : "★ N/A";
   ratingElement.classList.remove(
     "excellent",
     "good",
@@ -62,9 +157,7 @@ function updateFilmInfo() {
     "unrated",
   );
 
-  const rating = parseFloat(film.note);
-
-  if (isNaN(rating)) {
+  if (!Number.isFinite(rating)) {
     ratingElement.classList.add("unrated");
   } else if (rating >= 4.5) {
     ratingElement.classList.add("excellent");
@@ -80,32 +173,76 @@ function updateFilmInfo() {
 
   info.classList.add("fade");
 
-  setTimeout(() => {
-    document.getElementById("film-title").textContent = film.titre;
-    document.getElementById("film-year").textContent = film.annee;
-    document.getElementById("film-genre").textContent = film.genre;
-    document.getElementById("film-director").textContent =
-      "Réalisateur : " + film.realisateur;
-    document.getElementById("film-description").textContent = film.description;
+  infoTimeout = setTimeout(() => {
+    if (version !== infoVersion) return;
+
+    const title = document.getElementById("film-title");
+    const year = document.getElementById("film-year");
+    const genre = document.getElementById("film-genre");
+    const director = document.getElementById("film-director");
+    const description = document.getElementById("film-description");
+
+    if (title) title.textContent = film.titre || "";
+    if (year) year.textContent = film.annee || "";
+    if (genre) genre.textContent = film.genre || "";
+    if (director) {
+      director.textContent = `Réalisateur : ${film.realisateur || "Inconnu"}`;
+    }
+    if (description) {
+      description.textContent = film.description || "";
+    }
+    if (quoteElement) {
+      quoteElement.textContent = film.quote?.trim() || "";
+    }
 
     info.classList.remove("fade");
   }, 200);
 }
 
 function moveCarousel(direction) {
-  currentIndex += direction;
+  if (!films.length || isTransitioning || !track) return;
 
-  if (currentIndex < 0) {
-    currentIndex = items.length - 1;
-  }
+  isTransitioning = true;
+  visualIndex += direction;
+  currentIndex = getRealIndex();
+  updateCarousel(true);
+  clearTimeout(transitionTimeout);
 
-  if (currentIndex >= items.length) {
-    currentIndex = 0;
-  }
-
-  updateCarousel();
+  transitionTimeout = setTimeout(() => {
+    finishTransition();
+  }, TRANSITION_FALLBACK);
 }
 
-window.addEventListener("resize", updateCarousel);
+function finishTransition() {
+  if (!isTransitioning || !track) return;
 
+  clearTimeout(transitionTimeout);
+  const total = films.length;
+  const clones = getCloneCount();
+
+  if (visualIndex >= clones + total) {
+    visualIndex -= total;
+    updateCarousel(false);
+  } else if (visualIndex < clones) {
+    visualIndex += total;
+    updateCarousel(false);
+  }
+
+  currentIndex = getRealIndex();
+  isTransitioning = false;
+}
+
+if (track) {
+  track.addEventListener("transitionend", (event) => {
+    if (event.target !== track || event.propertyName !== "transform") {
+      return;
+    }
+
+    finishTransition();
+  });
+}
+
+window.addEventListener("resize", () => {
+  updateCarousel(false);
+});
 loadFilms();
