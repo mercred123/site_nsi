@@ -11,6 +11,7 @@ let touchStartY = 0;
 const carousel = document.querySelector(".carrousel");
 const track = document.querySelector(".carousel-track");
 const letterboxdLink = document.getElementById("film-letterboxd-link");
+const youtubeLink = document.getElementById("film-youtube-link");
 const cloneCount = 3;
 const TRANSITION_FALLBACK = 800;
 
@@ -52,18 +53,18 @@ async function loadFilms() {
     const response = await fetch("films.json");
 
     if (!response.ok) {
-      throw new Error(`Erreur HTTP : ${response.status}`);
+      throw new Error(`http ${response.status}`);
     }
     const data = await response.json();
 
     if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("Le fichier films.json est vide ou invalide.");
+      throw new Error("prob json");
     }
     films = data.filter(
       (film) => film && typeof film === "object" && film.titre,
     );
     if (!films.length) {
-      throw new Error("Aucun film valide trouvé.");
+      throw new Error("pas films");
     }
     generateCarousel();
     updateCarousel(false);
@@ -168,6 +169,7 @@ function updateFilmInfo() {
   const ratingElement = document.getElementById("film-rating");
   const quoteElement = document.getElementById("film-quote");
   const letterboxdLink = document.getElementById("film-letterboxd-link");
+  const youtubeLink = document.getElementById("film-youtube-link");
 
   if (!info || !ratingElement) return;
 
@@ -244,6 +246,19 @@ function updateFilmInfo() {
       } else {
         letterboxdLink.href = "#";
         letterboxdLink.style.display = "none";
+      }
+    }
+
+    if (youtubeLink) {
+      const url = film["youtube-link"];
+
+      if (url && (url.startsWith("https://youtu.be/") || url.startsWith("https://www.youtube.com/") || url.startsWith("https://youtube.com/"))) {
+        youtubeLink.href = url;
+        youtubeLink.style.display = "inline-flex";
+        youtubeLink.target = "_blank";
+      } else {
+        youtubeLink.href = "#";
+        youtubeLink.style.display = "none";
       }
     }
 

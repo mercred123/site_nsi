@@ -17,7 +17,7 @@ body {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  font-family: inherit;
+  font-family: Roboto;
   overflow-x: hidden;
   overflow-y: auto;
   position: relative;
@@ -408,6 +408,27 @@ body::before {
   display: block;
 }
 
+#film-youtube-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#film-youtube-link:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+#film-youtube-link img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
 @media (max-width: 380px) {
   .film-quote {
     padding: 20px 15px 5px;
@@ -457,4 +478,32 @@ body::before {
   #film-description {
     font-size: 13px;
   }
+
+  .credits {
+    bottom: 8px;
+    left: 10px;
+    font-size: 10px;
+  }
+}
+
+.credits {
+  position: fixed;
+  bottom: 15px;
+  left: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
+  z-index: 20;
+}
+
+.credits a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.credits a:hover {
+  color: white;
+  text-decoration: underline;
 }
