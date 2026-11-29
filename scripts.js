@@ -48,6 +48,35 @@ function updateFilmInfo() {
   );
 
   const info = document.querySelector(".film-info");
+  const ratingElement = document.getElementById("film-rating");
+
+  ratingElement.innerHTML =
+    '<i class="fa-solid fa-ranking-star"></i> ' + film.note;
+
+  ratingElement.classList.remove(
+    "excellent",
+    "good",
+    "average",
+    "bad",
+    "terrible",
+    "unrated",
+  );
+
+  const rating = parseFloat(film.note);
+
+  if (isNaN(rating)) {
+    ratingElement.classList.add("unrated");
+  } else if (rating >= 4.5) {
+    ratingElement.classList.add("excellent");
+  } else if (rating >= 4) {
+    ratingElement.classList.add("good");
+  } else if (rating >= 3) {
+    ratingElement.classList.add("average");
+  } else if (rating >= 2) {
+    ratingElement.classList.add("bad");
+  } else {
+    ratingElement.classList.add("terrible");
+  }
 
   info.classList.add("fade");
 
@@ -55,8 +84,6 @@ function updateFilmInfo() {
     document.getElementById("film-title").textContent = film.titre;
     document.getElementById("film-year").textContent = film.annee;
     document.getElementById("film-genre").textContent = film.genre;
-    document.getElementById("film-rating").innerHTML =
-      '<i class="fa-solid fa-ranking-star"></i> ' + film.note;
     document.getElementById("film-director").textContent =
       "Réalisateur : " + film.realisateur;
     document.getElementById("film-description").textContent = film.description;

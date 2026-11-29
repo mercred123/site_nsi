@@ -14,24 +14,48 @@ body {
     isolation: isolate;
 }
 
-body::before {
+body::before,
+body::after {
     content: "";
     position: fixed;
-    inset: -100px;
+    top: -30%;
+    width: 60vw;
+    height: 120vh;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(90px);
+    opacity: 0.35;
+    transition: background 0.8s ease;
+}
+
+body::before {
+    left: -15%;
+    transform: rotate(90deg);
     background: radial-gradient(
-        ellipse at 50% 30%,
-        var(--film-color, #111225) 0%,
+        ellipse at 50% 0%,
+        var(--film-color) 0%,
         transparent 70%
     );
-    filter: blur(100px);
-    opacity: 0.45;
-    z-index: -1;
-    transition: opacity 0.8s ease;
+}
+
+body::after {
+    right: -15%;
+    transform: rotate(-90deg);
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        var(--film-color) 0%,
+        transparent 70%
+    );
+}
+
+.carrousel,
+.film-info {
+    z-index: 1;
 }
 
 .carrousel {
     width: 100%;
-    height: 60vh;
+    height: 80vh;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -100,7 +124,7 @@ body::before {
 
 .film-info {
     position: absolute;
-    top: 63%;
+    top: 70%;
     left: 50%;
     transform: translateX(-50%);
     width: 80%;
@@ -124,8 +148,46 @@ body::before {
     margin-bottom: 15px;
 }
 
+@font-face {
+    font-family: "BBHBogle";
+    src: url("Fonts/BBHBogle-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+#film-title {
+    color: #fff;
+    letter-spacing: 2px;
+    font-size: 40px;
+    font-family: "BBHBogle", sans-serif;
+}
+
 #film-rating {
-    color: #f5c518;
+    transition: color 0.3s ease;
+}
+
+#film-rating.excellent {
+    color: #fde047;
+}
+
+#film-rating.good {
+    color: #facc15;
+}
+
+#film-rating.average {
+    color: #fb923c;
+}
+
+#film-rating.bad {
+    color: #f97316;
+}
+
+#film-rating.terrible {
+    color: #ef4444;
+}
+
+#film-rating.unrated {
+    color: #999;
 }
 
 #film-director {
