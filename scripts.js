@@ -61,7 +61,6 @@ async function loadFilms() {
     totalMovie();
     generateCarousel();
     updateCarousel(false);
-
   } catch (error) {
     console.error(error);
     if (track) {
@@ -110,6 +109,10 @@ function generateCarousel() {
     };
 
     item.appendChild(img);
+    img.addEventListener("click", () => {
+      openPoster(img.src, img.alt);
+    });
+
     track.appendChild(item);
   });
 
@@ -328,6 +331,36 @@ function totalMovie() {
     element.textContent = `${totalMovies}`;
   }
 }
+
+function openPoster(imageSrc, imageAlt) {
+  const overlay = document.getElementById("poster-overlay");
+  const largePoster = document.getElementById("poster-large");
+
+  largePoster.src = imageSrc;
+  largePoster.alt = imageAlt;
+
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closePoster() {
+  const overlay = document.getElementById("poster-overlay");
+
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("poster-overlay").addEventListener("click", (event) => {
+  if (event.target.id === "poster-overlay") {
+    closePoster();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closePoster();
+  }
+});
 
 window.addEventListener("resize", () => {
   updateCarousel(false);

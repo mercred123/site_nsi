@@ -500,6 +500,17 @@ body::before {
     padding: 20px;
     border-radius: 16px;
   }
+
+  #poster-back {
+    top: 15px;
+    left: 15px;
+    padding: 10px 15px;
+  }
+
+  #poster-large {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
 }
 
 .credits {
@@ -583,8 +594,8 @@ body::before {
 }
 
 .info-title {
-    text-align: center;
-    font-size: 30px;
+  text-align: center;
+  font-size: 30px;
 }
 
 #total-movie-time {
@@ -593,4 +604,66 @@ body::before {
 
 #total-movie {
   text-decoration: underline;
+}
+
+#poster-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+#poster-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#poster-large {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+#poster-overlay.open #poster-large {
+  transform: scale(1);
+}
+
+#poster-back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: #f4f4f5;
+  background: rgb(18 18 22 / 72%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 100px;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+#poster-back:hover {
+  background: rgb(28 28 35 / 92%);
+  border-color: rgb(255 255 255 / 28%);
+}
+
+.carousel-item img {
+  cursor: pointer;
 }
