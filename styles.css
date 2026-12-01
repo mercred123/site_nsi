@@ -200,6 +200,7 @@ body::before {
   letter-spacing: 3px;
   font-size: 40px;
   font-family: "BBHBogle", sans-serif;
+  text-decoration: underline;
 }
 
 #film-rating {
@@ -626,7 +627,7 @@ body::before {
   visibility: visible;
 }
 
-#poster-large {
+#poster {
   max-width: 90vw;
   max-height: 85vh;
   width: auto;
@@ -637,7 +638,7 @@ body::before {
   transition: transform 0.3s ease;
 }
 
-#poster-overlay.open #poster-large {
+#poster-overlay.open #poster {
   transform: scale(1);
 }
 

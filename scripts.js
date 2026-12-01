@@ -334,10 +334,10 @@ function totalMovie() {
 
 function openPoster(imageSrc, imageAlt) {
   const overlay = document.getElementById("poster-overlay");
-  const largePoster = document.getElementById("poster-large");
+  const poster = document.getElementById("poster");
 
-  largePoster.src = imageSrc;
-  largePoster.alt = imageAlt;
+  poster.src = imageSrc;
+  poster.alt = imageAlt;
 
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
