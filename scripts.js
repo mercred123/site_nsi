@@ -5,22 +5,22 @@ let infoTimeout = null;
 let transitionTimeout = null;
 let isTransitioning = false;
 let infoVersion = 0;
-let touchStartX = 0;
-let touchStartY = 0;
+let touchX = 0;
+let touchY = 0;
 
 const carousel = document.querySelector(".carrousel");
 const track = document.querySelector(".carousel-track");
 const letterboxdLink = document.getElementById("film-letterboxd-link");
 const youtubeLink = document.getElementById("film-youtube-link");
-const cloneCount = 3;
-const TRANSITION_FALLBACK = 800;
+const MAX_CLONES = 3;
+const transitionDuration = 800;
 
 if (carousel) {
   carousel.addEventListener(
     "touchstart",
     (event) => {
-      touchStartX = event.changedTouches[0].screenX;
-      touchStartY = event.changedTouches[0].screenY;
+      touchX = event.changedTouches[0].screenX;
+      touchY = event.changedTouches[0].screenY;
     },
     { passive: true },
   );
@@ -31,8 +31,8 @@ if (carousel) {
       const touchEndX = event.changedTouches[0].screenX;
       const touchEndY = event.changedTouches[0].screenY;
 
-      const diffX = touchStartX - touchEndX;
-      const diffY = touchStartY - touchEndY;
+      const diffX = touchX - touchEndX;
+      const diffY = touchY - touchEndY;
 
       if (Math.abs(diffX) < 50 || Math.abs(diffX) < Math.abs(diffY)) {
         return;
@@ -51,23 +51,17 @@ if (carousel) {
 async function loadFilms() {
   try {
     const response = await fetch("films.json");
-
-    if (!response.ok) {
-      throw new Error(`http ${response.status}`);
-    }
     const data = await response.json();
 
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("prob json");
-    }
     films = data.filter(
       (film) => film && typeof film === "object" && film.titre,
     );
-    if (!films.length) {
-      throw new Error("pas films");
-    }
+
+    timesomme();
+    totalMovie();
     generateCarousel();
     updateCarousel(false);
+
   } catch (error) {
     console.error(error);
     if (track) {
@@ -76,10 +70,21 @@ async function loadFilms() {
   }
 }
 
+function getCloneCount() {
+  return Math.min(MAX_CLONES, films.length);
+}
+
+function getRealIndex() {
+  const count = films.length;
+  const clones = getCloneCount();
+
+  return (((visualIndex - clones) % count) + count) % count;
+}
+
 function generateCarousel() {
   track.innerHTML = "";
 
-  const actualCloneCount = Math.min(cloneCount, films.length);
+  const actualCloneCount = getCloneCount();
   const startClones = films.slice(-actualCloneCount);
   const endClones = films.slice(0, actualCloneCount);
   const extendedFilms = [...startClones, ...films, ...endClones];
@@ -112,24 +117,13 @@ function generateCarousel() {
   visualIndex = actualCloneCount;
 }
 
-function getCloneCount() {
-  return Math.min(cloneCount, films.length);
-}
-
-function getRealIndex() {
-  const count = films.length;
-  const clones = getCloneCount();
-
-  return (((visualIndex - clones) % count) + count) % count;
-}
-
 function updateCarousel(animate = true) {
   const items = track.querySelectorAll(".carousel-item");
+  const currentItem = items[visualIndex];
 
   items.forEach((item, index) => {
     item.classList.toggle("active", index === visualIndex);
   });
-  const currentItem = items[visualIndex];
 
   track.style.transition = animate ? "" : "none";
 
@@ -154,8 +148,6 @@ function updateFilmInfo() {
   const info = document.querySelector(".film-info");
   const ratingElement = document.getElementById("film-rating");
   const quoteElement = document.getElementById("film-quote");
-  const letterboxdLink = document.getElementById("film-letterboxd-link");
-  const youtubeLink = document.getElementById("film-youtube-link");
 
   clearTimeout(infoTimeout);
   const version = ++infoVersion;
@@ -171,35 +163,39 @@ function updateFilmInfo() {
 
   const rating = parseFloat(rawRating);
 
-  ratingElement.innerHTML = Number.isFinite(rating)
-    ? `<i class="fa-solid fa-star"></i> ${rating}/5`
-    : `<i class="fa-regular fa-star"></i> N/A`;
-  ratingElement.classList.remove(
-    "excellent",
-    "good",
-    "average",
-    "bad",
-    "terrible",
-    "unrated",
-  );
+  if (ratingElement) {
+    ratingElement.innerHTML = Number.isFinite(rating)
+      ? `<i class="fa-solid fa-star"></i> ${rating}/5`
+      : `<i class="fa-regular fa-star"></i> N/A`;
+    ratingElement.classList.remove(
+      "excellent",
+      "good",
+      "average",
+      "bad",
+      "terrible",
+      "unrated",
+    );
 
-  if (!Number.isFinite(rating)) {
-    ratingElement.classList.add("unrated");
-  } else if (rating >= 4.5) {
-    ratingElement.classList.add("excellent");
-  } else if (rating >= 4) {
-    ratingElement.classList.add("good");
-  } else if (rating >= 3) {
-    ratingElement.classList.add("average");
-  } else if (rating >= 2) {
-    ratingElement.classList.add("bad");
-  } else {
-    ratingElement.classList.add("terrible");
+    if (!Number.isFinite(rating)) {
+      ratingElement.classList.add("unrated");
+    } else if (rating >= 4.5) {
+      ratingElement.classList.add("excellent");
+    } else if (rating >= 4) {
+      ratingElement.classList.add("good");
+    } else if (rating >= 3) {
+      ratingElement.classList.add("average");
+    } else if (rating >= 2) {
+      ratingElement.classList.add("bad");
+    } else {
+      ratingElement.classList.add("terrible");
+    }
   }
 
-  info.classList.add("fade");
+  if (info) info.classList.add("fade");
 
   infoTimeout = setTimeout(() => {
+    if (version !== infoVersion) return;
+
     const title = document.getElementById("film-title");
     const year = document.getElementById("film-year");
     const genre = document.getElementById("film-genre");
@@ -219,33 +215,35 @@ function updateFilmInfo() {
       quoteElement.textContent = film.quote?.trim() || "";
     }
 
-    const url = film["letterboxd-link"];
-
-    if (url && url.startsWith("https://letterboxd.com/")) {
-      letterboxdLink.href = url;
-      letterboxdLink.style.display = "inline-flex";
-    } else {
-      letterboxdLink.href = "#";
-      letterboxdLink.style.display = "none";
+    if (letterboxdLink) {
+      const url = film["letterboxd-link"];
+      if (url && url.startsWith("https://letterboxd.com/")) {
+        letterboxdLink.href = url;
+        letterboxdLink.style.display = "inline-flex";
+      } else {
+        letterboxdLink.href = "#";
+        letterboxdLink.style.display = "none";
+      }
     }
 
-    const youtubeUrl = film["youtube-link"];
-
-    if (
-      youtubeUrl &&
-      (youtubeUrl.startsWith("https://youtu.be/") ||
-        youtubeUrl.startsWith("https://www.youtube.com/") ||
-        youtubeUrl.startsWith("https://youtube.com/"))
-    ) {
-      youtubeLink.href = youtubeUrl;
-      youtubeLink.style.display = "inline-flex";
-      youtubeLink.target = "_blank";
-    } else {
-      youtubeLink.href = "#";
-      youtubeLink.style.display = "none";
+    if (youtubeLink) {
+      const youtubeUrl = film["youtube-link"];
+      if (
+        youtubeUrl &&
+        (youtubeUrl.startsWith("https://youtu.be/") ||
+          youtubeUrl.startsWith("https://www.youtube.com/") ||
+          youtubeUrl.startsWith("https://youtube.com/"))
+      ) {
+        youtubeLink.href = youtubeUrl;
+        youtubeLink.style.display = "inline-flex";
+        youtubeLink.target = "_blank";
+      } else {
+        youtubeLink.href = "#";
+        youtubeLink.style.display = "none";
+      }
     }
 
-    info.classList.remove("fade");
+    if (info) info.classList.remove("fade");
   }, 200);
 }
 
@@ -260,7 +258,7 @@ function moveCarousel(direction) {
 
   transitionTimeout = setTimeout(() => {
     finishTransition();
-  }, TRANSITION_FALLBACK);
+  }, transitionDuration);
 }
 
 function finishTransition() {
@@ -290,7 +288,49 @@ if (track) {
   });
 }
 
+function toggleInfo() {
+  const menu = document.getElementById("info-overlay");
+  const button = document.getElementById("info-button");
+
+  menu.classList.toggle("open");
+
+  const isOpen = menu.classList.contains("open");
+  button.setAttribute("aria-expanded", isOpen);
+}
+
+function timesomme() {
+  let totalMinutes = 0;
+
+  films.forEach((film) => {
+    const time = film.time || "";
+
+    const hours = parseInt(time.match(/(\d+)\s*h/i)?.[1] || 0);
+    const minutes = parseInt(time.match(/(\d+)\s*min/i)?.[1] || 0);
+
+    totalMinutes += hours * 60 + minutes;
+  });
+
+  const totalHours = Math.floor(totalMinutes / 60);
+  const remainingMinutes = totalMinutes % 60;
+
+  const element = document.getElementById("total-movie-time");
+
+  if (element) {
+    element.textContent = `${totalHours} h ${remainingMinutes} min`;
+  }
+}
+
+function totalMovie() {
+  let totalMovies = films.length;
+  const element = document.getElementById("total-movie");
+
+  if (element) {
+    element.textContent = `${totalMovies}`;
+  }
+}
+
 window.addEventListener("resize", () => {
   updateCarousel(false);
 });
+
 loadFilms();

@@ -484,6 +484,22 @@ body::before {
     left: 10px;
     font-size: 10px;
   }
+
+  .info-button {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  #info-button {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  #info-menu {
+    padding: 20px;
+    border-radius: 16px;
+  }
 }
 
 .credits {
@@ -505,5 +521,76 @@ body::before {
 
 .credits a:hover {
   color: white;
+  text-decoration: underline;
+}
+
+.credits:hover {
+  transform: scale(1.05);
+}
+
+.info-button {
+  position: fixed;
+  bottom: 15px;
+  right: 18px;
+  z-index: 20;
+}
+
+#info-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(37, 38, 66, 0.75);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#info-button:hover {
+  transform: scale(1.1);
+}
+
+#info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+#info-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#info-menu {
+  width: min(90%, 700px);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 35px;
+  background: rgba(25, 26, 48, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  transform: scale(0.9) translateY(15px);
+}
+
+.info-title {
+    text-align: center;
+    font-size: 30px;
+}
+
+#total-movie-time {
+  text-decoration: underline;
+}
+
+#total-movie {
   text-decoration: underline;
 }

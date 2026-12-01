@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <title>Page</title>
+    <title>Site NSI</title>
 </head>
 
 <body>
@@ -36,7 +36,18 @@
         <p id="film-director"></p>
         <p id="film-description"></p>
     </div>
-    <div class="credits">Entirely made by <a href="https://github.com/mercred123" target="_blank" rel="noopener noreferrer">Mercred</a></div>
+    <div class="info-button">
+        <button id="info-button" onclick="toggleInfo()"><i class="fa-solid fa-circle-info"></i></button>
+        <div id="info-overlay" onclick="toggleInfo()">
+            <div id="info-menu" onclick="event.stopPropagation()">
+                <h1 class="info-title">Informations sur le site</h1>
+                <br><hr><br>
+                <p>Ce site est pour un but scolaire. Il sert à affiché les films que j'ai vu durant les mois de octobre à novembres.</p>
+                <p>Durant cette période j'ai passé <span id="total-movie-time"></span> à regarder des films au cinéma.<br> J'ai vu <span id="total-movie"></span> films.</p>
+            </div>
+        </div>
+    </div>
+    <div class="credits">made by <a href="https://github.com/mercred123" target="_blank" rel="noopener noreferrer">Mercred</a></div>
     <script src="scripts.js"></script>
 </body>
 
