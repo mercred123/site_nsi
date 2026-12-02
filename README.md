@@ -10,5 +10,6 @@
 - [x] optimize img loading
 - [x] rework on timing of animations -> carrrousel track items
 - [ ] add trello content (see roadmap)
-- [ ] add lots of comments in scripts.js and styles.css
+- [x] add lots of comments in scripts.js
+- [ ] add lots of comments in styles.css
 - [x] rework of animations -> actualy disabled
