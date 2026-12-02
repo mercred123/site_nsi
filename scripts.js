@@ -1,5 +1,5 @@
-let currentIndex = 0;
-let visualIndex = 0;
+let currentIndex = 0; // film actuel dans l'array (liste)
+let visualIndex = 0; // film actuel
 let films = [];
 
 let infoTimeout;
@@ -16,11 +16,12 @@ const letterboxdLink = document.getElementById("film-letterboxd-link");
 const youtubeLink = document.getElementById("film-youtube-link");
 
 const MAX_CLONES = 3;
-const TRANSITION_DURATION = 800;
+const TRANSITION_DURATION = 400;
 
 async function loadFilms() {
+  //recup films.json
   const response = await fetch("films.json");
-  films = await response.json();
+  films = await response.json(); //pas instant donc await
 
   timesomme();
   totalMovie();
@@ -29,13 +30,15 @@ async function loadFilms() {
 }
 
 function getCloneCount() {
-  return Math.min(MAX_CLONES, films.length);
+  //nombre de clone pour évité de demander plus de clones que tu ya de film
+  return Math.min(MAX_CLONES, films.length); //plus petite valeur entre MAX_CLONES et films.length
 }
 
 function getRealIndex() {
+  //ajout de clone donc index reel = visualIndex - clones
   const clones = getCloneCount();
 
-  return (visualIndex - clones + films.length) % films.length;
+  return (visualIndex - clones + films.length) % films.length; //modulo pour garder dans l'array
 }
 
 function generateCarousel() {
@@ -44,16 +47,18 @@ function generateCarousel() {
   const clones = getCloneCount();
 
   const extendedFilms = [
-    ...films.slice(-clones),
-    ...films,
+    ...films.slice(-clones), //recup juste une partie de la list - clones
+    ...films, // ... pour reprendre une partie d array
     ...films.slice(0, clones),
   ];
 
   extendedFilms.forEach((film, index) => {
+    //boucle tableau
     const item = document.createElement("div");
     item.className = "carousel-item";
 
     if (index < clones || index >= clones + films.length) {
+      //vérif si clone
       item.classList.add("clone");
       item.setAttribute("aria-hidden", "true");
     }
@@ -62,7 +67,7 @@ function generateCarousel() {
 
     img.src = `Images/${film.titre}/${film.poster}`;
     img.alt = film.titre;
-    img.loading = index === clones ? "eager" : "lazy";
+    img.loading = index === clones ? "eager" : "lazy"; //charge quand nécessaire
 
     img.addEventListener("click", () => {
       openPoster(img.src, img.alt);
@@ -73,20 +78,21 @@ function generateCarousel() {
   });
 
   currentIndex = 0;
-  visualIndex = clones;
+  visualIndex = clones; //premier clone donc commence index 3
 }
 
-function updateCarousel(animate = true) {
+function updateCarousel(animate = false) {
   const items = [...track.children];
   const currentItem = items[visualIndex];
 
   items.forEach((item, index) => {
+    //boucle si affiché = active
     item.classList.toggle("active", index === visualIndex);
   });
 
   track.style.transition = animate ? "" : "none";
 
-  const offset =
+  const offset = //place mid
     window.innerWidth / 2 -
     currentItem.offsetLeft -
     currentItem.offsetWidth / 2;
@@ -117,6 +123,7 @@ function moveCarousel(direction) {
 }
 
 function finishTransition() {
+  //check si clone et si oui remplace par vrai
   if (!isTransitioning) return;
 
   clearTimeout(transitionTimeout);
@@ -145,13 +152,13 @@ function updateFilmInfo() {
   clearTimeout(infoTimeout);
 
   document.documentElement.style.setProperty(
+    //couleur fond selon film
     "--film-color",
     film["main-color"] || "#132819",
   );
 
   const rating = parseFloat(
-    String(film.note ?? "")
-      .replace(",", ".")
+    String(film.note ?? "") // recup, check si vide ou pas, stringify, enleve espace, puis nombre decimal
       .trim(),
   );
 
@@ -168,7 +175,7 @@ function updateFilmInfo() {
     "unrated",
   ];
 
-  ratingElement.classList.remove(...ratingClasses);
+  ratingElement.classList.remove(...ratingClasses); //retire ce qu'il y avait avant
 
   if (!Number.isFinite(rating)) {
     ratingElement.classList.add("unrated");
@@ -184,9 +191,8 @@ function updateFilmInfo() {
     ratingElement.classList.add("terrible");
   }
 
-  info.classList.add("fade");
-
   infoTimeout = setTimeout(() => {
+    //wait pour éviter conflits
     document.getElementById("film-title").textContent = film.titre || "";
     document.getElementById("film-year").textContent = film.annee || "";
     document.getElementById("film-genre").textContent = film.genre || "";
@@ -200,9 +206,9 @@ function updateFilmInfo() {
     quoteElement.textContent = film.quote?.trim() || "";
 
     const letterboxdUrl = film["letterboxd-link"];
-    const hasLetterboxd = letterboxdUrl?.startsWith("https://letterboxd.com/");
+    const hasLetterboxd = letterboxdUrl?.startsWith("https://letterboxd.com/"); //check link
 
-    letterboxdLink.href = hasLetterboxd ? letterboxdUrl : "#";
+    letterboxdLink.href = hasLetterboxd ? letterboxdUrl : "#"; //si link pas bon pas de link
     letterboxdLink.style.display = hasLetterboxd ? "inline-flex" : "none";
 
     const youtubeUrl = film["youtube-link"];
@@ -215,12 +221,11 @@ function updateFilmInfo() {
     youtubeLink.href = hasYoutube ? youtubeUrl : "#";
     youtubeLink.style.display = hasYoutube ? "inline-flex" : "none";
     youtubeLink.target = "_blank";
-
-    info.classList.remove("fade");
   }, 200);
 }
 
 carousel.addEventListener(
+  //touch mobile
   "touchstart",
   (event) => {
     touchX = event.changedTouches[0].screenX;
@@ -230,21 +235,24 @@ carousel.addEventListener(
 );
 
 carousel.addEventListener(
+  //difference entre start et quand lache
   "touchend",
   (event) => {
     const diffX = touchX - event.changedTouches[0].screenX;
     const diffY = touchY - event.changedTouches[0].screenY;
 
     if (Math.abs(diffX) < 50 || Math.abs(diffX) < Math.abs(diffY)) {
+      //petit mouv ou vertical pas pris en compte
       return;
     }
 
-    moveCarousel(diffX > 0 ? 1 : -1);
+    moveCarousel(diffX > 0 ? 1 : -1); //si différence positive = swipe
   },
-  { passive: true },
+  { passive: true }, //= ne va pas bloquer le scroll (browser)
 );
 
 function toggleInfo() {
+  //toggle menu info
   const menu = document.getElementById("info-overlay");
   const button = document.getElementById("info-button");
 
@@ -254,12 +262,13 @@ function toggleInfo() {
 }
 
 function timesomme() {
+  //temps film
   let totalMinutes = 0;
 
   films.forEach((film) => {
     const time = film.time || "";
 
-    const hours = parseInt(time.match(/(\d+)\s*h/i)?.[1] || 0);
+    const hours = parseInt(time.match(/(\d+)\s*h/i)?.[1] || 0); //parse bien
     const minutes = parseInt(time.match(/(\d+)\s*min/i)?.[1] || 0);
 
     totalMinutes += hours * 60 + minutes;
@@ -273,6 +282,7 @@ function timesomme() {
 }
 
 function totalMovie() {
+  //nombre
   document.getElementById("total-movie").textContent = films.length;
 }
 
@@ -292,25 +302,25 @@ function closePoster() {
   document.body.style.overflow = "";
 }
 
-track.addEventListener("transitionend", (event) => {
+track.addEventListener("transitionend", (event) => { //quand transition fini check si clone et replace par vrai
   if (event.target === track && event.propertyName === "transform") {
     finishTransition();
   }
 });
 
-document.getElementById("poster-overlay").addEventListener("click", (event) => {
+document.getElementById("poster-overlay").addEventListener("click", (event) => { //close poster si click autre part
   if (event.target.id === "poster-overlay") {
     closePoster();
   }
 });
 
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {// close poster
   if (event.key === "Escape") {
     closePoster();
   }
 });
 
-window.addEventListener("resize", () => {
+window.addEventListener("resize", () => {//recentre si resize par le browser
   updateCarousel(false);
 });
 

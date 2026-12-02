@@ -33,11 +33,11 @@ body::before {
   inset: -100px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
+  /*background: radial-gradient(
     ellipse at 50% 30%,
     var(--film-color) 0%,
     transparent 70%
-  );
+  );*/
   opacity: 0.45;
   transition: opacity 0.8s ease;
 }
@@ -176,10 +176,6 @@ body::after {
   text-align: center;
   color: white;
   transition: opacity 0.2s ease;
-}
-
-.film-info.fade {
-  opacity: 0;
 }
 
 .film-info h1 {
