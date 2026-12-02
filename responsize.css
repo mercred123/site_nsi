@@ -1,0 +1,225 @@
+@media (max-width: 900px) {
+  .carousel-item {
+    width: 260px;
+    height: 390px;
+  }
+
+  .carousel-track {
+    gap: 25px;
+  }
+
+  .prev {
+    left: calc(50% - 175px);
+  }
+
+  .next {
+    left: calc(50% + 130px);
+  }
+
+  .film-info {
+    width: 85%;
+  }
+
+  #film-title {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body::before {
+    inset: -50px;
+    opacity: 0.4;
+  }
+
+  .film-quote {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    padding: 25px 20px 10px;
+    min-height: 70px;
+  }
+
+  #film-quote {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  .carrousel {
+    height: 52dvh;
+    min-height: 340px;
+    max-height: 480px;
+    width: 100%;
+  }
+
+  .carousel-track {
+    gap: 18px;
+  }
+
+  .carousel-item {
+    width: clamp(200px, 62vw, 260px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    transform: scale(0.82);
+  }
+
+  .carousel-item.active {
+    transform: scale(1);
+  }
+
+  .carousel-item img {
+    border-radius: 10px;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+    background-color: rgba(37, 38, 66, 0.85);
+  }
+
+  .prev {
+    left: 10px;
+  }
+
+  .next {
+    left: auto;
+    right: 10px;
+  }
+
+  .film-info {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 90%;
+    max-width: 500px;
+    margin: 15px auto 40px;
+    padding: 0 5px;
+  }
+
+  .film-info h1 {
+    margin-bottom: 10px;
+  }
+
+  #film-title {
+    font-size: clamp(26px, 8vw, 36px);
+    letter-spacing: 1px;
+    line-height: 1.15;
+  }
+
+  .film-details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+
+  #film-director {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  #film-description {
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .film-quote {
+    padding: 20px 15px 5px;
+  }
+
+  .carrousel {
+    min-height: 300px;
+    height: 46dvh;
+  }
+
+  .carousel-item {
+    width: 58vw;
+  }
+
+  .carousel-track {
+    gap: 14px;
+  }
+
+  .carousel-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .prev {
+    left: 7px;
+  }
+
+  .next {
+    right: 7px;
+  }
+
+  .film-info {
+    width: 92%;
+    margin-top: 10px;
+  }
+
+  #film-title {
+    font-size: 25px;
+  }
+
+  .film-details {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  #film-description {
+    font-size: 13px;
+  }
+
+  .credits {
+    bottom: 8px;
+    left: 10px;
+    font-size: 10px;
+  }
+
+  .info-button {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  #info-button {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  #info-menu {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  #poster-back {
+    top: 15px;
+    left: 15px;
+    padding: 10px 15px;
+  }
+
+  #poster-large {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+}
