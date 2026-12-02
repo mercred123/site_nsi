@@ -29,12 +29,12 @@ body::before {
   content: "";
   position: fixed;
   inset: -100px;
-  background: radial-gradient(
+  /*background: radial-gradient(
     ellipse at 50% 30%,
     var(--film-color, #111225) 0%,
     transparent 70%
   );
-  filter: blur(100px);
+  filter: blur(100px);*/
   opacity: 0.45;
   z-index: -1;
   transition: opacity 0.8s ease;
