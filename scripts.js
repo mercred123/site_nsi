@@ -47,7 +47,7 @@ function generateCarousel() {
   const clones = getCloneCount();
 
   const extendedFilms = [
-    ...films.slice(-clones), //recup juste une partie de la list - clones
+    ...films.slice(-clones), //recup juste une partie de la list + clones pour carousel infini
     ...films, // ... pour reprendre une partie d array
     ...films.slice(0, clones),
   ];

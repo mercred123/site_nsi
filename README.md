@@ -13,3 +13,4 @@
 - [x] add lots of comments in scripts.js
 - [ ] add lots of comments in styles.css
 - [x] rework of animations -> actualy disabled
+- [ ] rework on transition, animation etc
