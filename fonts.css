@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "GeneralSans";
+  src: url("Fonts/GeneralSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BBHBogle";
+  src: url("Fonts/BBHBogle-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
