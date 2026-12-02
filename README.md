@@ -10,3 +10,4 @@
 - [ ] optimize img loading
 - [ ] rework on timing of animations -> carrrousel track items
 - [ ] add trello content (see roadmap)
+- [ ] add lots of comments in scripts.js and styles.css
