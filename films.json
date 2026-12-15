@@ -222,5 +222,19 @@
         "main-color": "#ddd7cb",
         "letterboxd-link": "https://letterboxd.com/film/wild-horse-nine/",
         "youtube-link": "https://youtu.be/Haw_sznA5aQ?si=xl6HTdS60m71V3Le"
+    },
+    {
+        "titre": "La La Land",
+        "poster": "La La Land.jpg",
+        "annee": 2016,
+        "genre": "Drama/Comedy/Romance",
+        "note": "4.1/5",
+        "time": "2h 09mins",
+        "realisateur": "Damien Chazelle",
+        "description": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart.",
+        "quote": "Here’s to the fools who dream.",
+        "main-color": "#6a1ad2",
+        "letterboxd-link": "https://letterboxd.com/film/la-la-land/cast/",
+        "youtube-link": "https://youtu.be/0pdqf4P9MB8?si=QRyHVhWexaRjZY2d"
     }
 ]
