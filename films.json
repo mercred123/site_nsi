@@ -236,5 +236,19 @@
         "main-color": "#6a1ad2",
         "letterboxd-link": "https://letterboxd.com/film/la-la-land/cast/",
         "youtube-link": "https://youtu.be/0pdqf4P9MB8?si=QRyHVhWexaRjZY2d"
+    },
+    {
+        "titre": "Avengers Doomsday",
+        "poster": "Avengers Doomsday.jpg",
+        "annee": 2026,
+        "genre": "Action/Adventure/Sci-Fi",
+        "note": "3.1/5",
+        "time": "2h 32mins",
+        "realisateur": "Joe Russo, Anthony Russo",
+        "description": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they’ve ever encountered.",
+        "quote": "Meet your doom.",
+        "main-color": "#4b704e",
+        "letterboxd-link": "https://letterboxd.com/film/avengers-doomsday/",
+        "youtube-link": "https://youtu.be/Wb8Tq_HD4E8?si=yi713pDerFoejHVe"
     }
 ]
