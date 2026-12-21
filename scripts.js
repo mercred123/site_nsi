@@ -304,6 +304,21 @@ function closePoster() {
   document.body.style.overflow = "";
 }
 
+function toggleFilmPanel() {
+  const panel = document.getElementById("film-panel-overlay");
+
+  panel.classList.toggle("open");
+  document.body.style.overflow = panel.classList.contains("open")
+    ? "hidden"
+    : "";
+}
+
+function closeFilmPanel(event) {
+  if (event.target.id === "film-panel-overlay") {
+    toggleFilmPanel();
+  }
+}
+
 track.addEventListener("transitionend", (event) => {
   //quand transition fini check si clone et replace par vrai
   if (event.target === track && event.propertyName === "transform") {
@@ -322,6 +337,8 @@ document.addEventListener("keydown", (event) => {
   // close poster
   if (event.key === "Escape") {
     closePoster();
+    document.getElementById("film-panel-overlay").classList.remove("open");
+    document.body.style.overflow = "";
   }
 });
 

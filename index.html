@@ -25,7 +25,7 @@
         </button>
     </section>
     <div class="film-info">
-        <h1 id="film-title"></h1>
+        <button id="film-title" onclick="toggleFilmPanel()"></button>
         <div class="film-details">
             <span id="film-year"></span>
             <span id="film-genre"></span>
@@ -45,7 +45,8 @@
                 <h1 class="info-title">Informations sur le site</h1>
                 <br>
                 <hr><br>
-                <p>Ce site est pour un but scolaire. Il sert à affiché les films que j'ai vu récement au cinéma. Depuis Novembre.</p>
+                <p>Ce site est pour un but scolaire. Il sert à affiché les films que j'ai vu récement au cinéma. Depuis
+                    Novembre.</p>
                 <p>Durant cette période j'ai passé <span id="total-movie-time"></span> à regarder des films au
                     cinéma.<br> J'ai vu <span id="total-movie"></span> films.</p>
                 <p>Toute les infos des films sont recup sur letterboxd.</p>
@@ -58,6 +59,13 @@
         <button id="poster-back" onclick="closePoster()">
             <i class="fa-solid fa-arrow-left"></i></button>
         <img id="poster" src="">
+    </div>
+    <div id="film-panel-overlay" onclick="closeFilmPanel(event)">
+        <div id="film-panel">
+            <button id="close-film-panel" onclick="toggleFilmPanel()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
     </div>
     <script src="scripts.js"></script>
 </body>
