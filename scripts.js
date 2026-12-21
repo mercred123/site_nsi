@@ -70,6 +70,8 @@ function generateCarousel() {
     img.loading = index === clones ? "eager" : "lazy"; //charge quand nécessaire
 
     img.addEventListener("click", () => {
+      if (!item.classList.contains("active") || isTransitioning) return;
+
       openPoster(img.src, img.alt);
     });
 
@@ -302,25 +304,29 @@ function closePoster() {
   document.body.style.overflow = "";
 }
 
-track.addEventListener("transitionend", (event) => { //quand transition fini check si clone et replace par vrai
+track.addEventListener("transitionend", (event) => {
+  //quand transition fini check si clone et replace par vrai
   if (event.target === track && event.propertyName === "transform") {
     finishTransition();
   }
 });
 
-document.getElementById("poster-overlay").addEventListener("click", (event) => { //close poster si click autre part
+document.getElementById("poster-overlay").addEventListener("click", (event) => {
+  //close poster si click autre part
   if (event.target.id === "poster-overlay") {
     closePoster();
   }
 });
 
-document.addEventListener("keydown", (event) => {// close poster
+document.addEventListener("keydown", (event) => {
+  // close poster
   if (event.key === "Escape") {
     closePoster();
   }
 });
 
-window.addEventListener("resize", () => {//recentre si resize par le browser
+window.addEventListener("resize", () => {
+  //recentre si resize par le browser
   updateCarousel(false);
 });
 

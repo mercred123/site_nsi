@@ -301,20 +301,22 @@ body::after {
 }
 
 #info-button {
+  width: auto;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  background: rgba(37, 38, 66, 0.75);
+  border: none;
+  background: transparent;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 20px;
+  font-size: 25px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 #info-button:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
+  color: white;
 }
 
 #info-overlay,

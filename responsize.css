@@ -1,3 +1,93 @@
+@media (min-width: 901px) and (max-width: 1400px) and (max-height: 800px) {
+  body {
+    min-height: 768px;
+    overflow-x: hidden;
+  }
+
+  .film-quote {
+    top: 3%;
+  }
+
+  #film-quote {
+    font-size: 1.1rem;
+  }
+
+  .carrousel {
+    width: 100%;
+    height: 65vh;
+    min-height: 480px;
+    max-height: 500px;
+  }
+
+  .carousel-track {
+    gap: 28px;
+  }
+
+  .carousel-item {
+    width: 260px;
+    height: 390px;
+  }
+
+  .prev {
+    left: calc(50% - 165px);
+  }
+
+  .next {
+    left: calc(50% + 120px);
+  }
+
+  .film-info {
+    top: 65%;
+    width: 85%;
+    max-width: 750px;
+  }
+
+  .film-info h1 {
+    margin-bottom: 8px;
+  }
+
+  #film-title {
+    font-size: 34px;
+    letter-spacing: 2px;
+  }
+
+  .film-details {
+    gap: 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  #film-director {
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+
+  #film-description {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .credits {
+    bottom: 10px;
+  }
+
+  .info-button {
+    right: 15px;
+    bottom: 10px;
+  }
+
+  #info-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  #info-menu {
+    max-height: 85vh;
+    padding: 28px;
+  }
+}
+
 @media (max-width: 900px) {
   .carrousel {
     height: 65dvh;
