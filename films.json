@@ -11,7 +11,12 @@
         "quote": "A man. A plan. A meltdown.",
         "main-color": "#677a85",
         "letterboxd-link": "https://letterboxd.com/film/digger-2026/",
-        "youtube-link": "https://youtu.be/5zp-y7ZO3k4?si=AZpSk1CAv_NlrPkF"
+        "youtube-link": "https://youtu.be/5zp-y7ZO3k4?si=AZpSk1CAv_NlrPkF",
+        "personal-review": "originale et critique bien l'hypocrisie de la société",
+        "personal-rating": 4,
+        "friend-review": "Un très bon film dans l'ensemble qui critique la société de manière originale",
+        "friend-rating": 4.5,
+        "seen": "21 octobre 2026"
     },
     {
         "titre": "Dune",
@@ -25,7 +30,12 @@
         "quote": "It begins.",
         "main-color": "#ef8604",
         "letterboxd-link": "https://letterboxd.com/film/dune-2021/",
-        "youtube-link": "https://youtu.be/CjVqieIWGjM?si=pLtd6EHvqtjYyRag"
+        "youtube-link": "https://youtu.be/CjVqieIWGjM?si=pLtd6EHvqtjYyRag",
+        "personal-review": "masterclass",
+        "personal-rating": 5,
+        "friend-review": "L'univers est bien fait tes direct plongé dedans cest une masterclass",
+        "friend-rating": 5,
+        "seen": "14 novembre 2026"
     },
     {
         "titre": "Dune 2",
@@ -39,7 +49,12 @@
         "quote": "Long live the fighters.",
         "main-color": "#e0a253",
         "letterboxd-link": "https://letterboxd.com/film/dune-part-two/",
-        "youtube-link": "https://youtu.be/Iz865hwcZ-E?si=FEFsjGHt1hwcF4Vu"
+        "youtube-link": "https://youtu.be/Iz865hwcZ-E?si=FEFsjGHt1hwcF4Vu",
+        "personal-review": "MASTERCLASS",
+        "personal-rating": 5,
+        "friend-review": "L'eau de vie elle etait puissante pour le mettre dans cette état",
+        "friend-rating": 5,
+        "seen": "14 novembre 2026"
     },
     {
         "titre": "Godzilla Minus Zero",
@@ -53,7 +68,12 @@
         "quote": "There is no third time. Everything ends here.",
         "main-color": "#235e9f",
         "letterboxd-link": "https://letterboxd.com/film/godzilla-minus-zero/",
-        "youtube-link": "https://youtu.be/Pu0pH5BuCPM?si=zOWgqh26w7h0czzw"
+        "youtube-link": "https://youtu.be/Pu0pH5BuCPM?si=zOWgqh26w7h0czzw",
+        "personal-review": "belle demo technique mais c’est tout ce qu’a le film (j’suis vraiment pas réceptif à l’univers)",
+        "personal-rating": 1.5,
+        "friend-review": "Une note franchement généreuse au vu du film mais qui reste sympa a regarder (la vf est horrible parcontre)",
+        "friend-rating": 3.5,
+        "seen": "4 novembre 2026"
     },
     {
         "titre": "Heart of the Beast",
@@ -67,7 +87,12 @@
         "quote": "Survival depends on their bond.",
         "main-color": "#22442b",
         "letterboxd-link": "https://letterboxd.com/film/heart-of-the-beast-2026/",
-        "youtube-link": "https://youtu.be/MwMzEULgEoY?si=MivHRZ7vuTY1yB4p"
+        "youtube-link": "https://youtu.be/MwMzEULgEoY?si=MivHRZ7vuTY1yB4p",
+        "personal-review": "malheureusement oubliable",
+        "personal-rating": 3,
+        "friend-review": "Les flash-back incessant de l'armée parceque l'un des deux s'est cogné l'orteil gauche dans une branche devient petit a petit relou mais sinon ça va",
+        "friend-rating": 3,
+        "seen": "23 octobre 2026"
     },
     {
         "titre": "The Hunger Games Mockingjay Part 2",
@@ -81,7 +106,12 @@
         "quote": "The fire will burn forever.",
         "main-color": "#bc2401",
         "letterboxd-link": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
-        "youtube-link": "https://youtu.be/MGZ0kzmcWAU?si=pi9VkcIIfnEnd48W"
+        "youtube-link": "https://youtu.be/MGZ0kzmcWAU?si=pi9VkcIIfnEnd48W",
+        "personal-review": "Magnifique cloture de la saga. Très peu de point négatif",
+        "personal-rating": 4.5,
+        "friend-review": "Hâte de voir le 6",
+        "friend-rating": 4.5,
+        "seen": "1 novembre 2026"
     },
     {
         "titre": "The Hunger Games Sunrise on the Reaping",
@@ -95,7 +125,12 @@
         "quote": "Welcome to the Second Quarter Quell.",
         "main-color": "#515a2f",
         "letterboxd-link": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
-        "youtube-link": "https://youtu.be/fS35YSjopjE?si=-srXc7G_EQB1pfo_"
+        "youtube-link": "https://youtu.be/fS35YSjopjE?si=-srXc7G_EQB1pfo_",
+        "personal-review": "déçu bien en dessous du 3 part 2",
+        "personal-rating": 3.5,
+        "friend-review": "Franchement c'est sympa a regarder perso j'ai passé un bon moment a le voir",
+        "friend-rating": 4,
+        "seen": "18 novembre 2026"
     },
     {
         "titre": "Jupiter",
@@ -109,7 +144,12 @@
         "quote": "",
         "main-color": "#010101",
         "letterboxd-link": "https://letterboxd.com/film/jupiter-2026/",
-        "youtube-link": "https://youtu.be/lunrN01NukI?si=9K70v_oyleOFYuCb"
+        "youtube-link": "https://youtu.be/lunrN01NukI?si=9K70v_oyleOFYuCb",
+        "personal-review": "bon film mais qui sera vite oublié",
+        "personal-rating": 3,
+        "friend-review": "C'est franchement un bon film et le choix d'avoir fait une fin ouverte est absolument masterclass",
+        "friend-rating": 3.5,
+        "seen": "25 novembre 2026"
     },
     {
         "titre": "Karma",
@@ -123,7 +163,12 @@
         "quote": "",
         "main-color": "#e5ddda",
         "letterboxd-link": "https://letterboxd.com/film/karma-2026/",
-        "youtube-link": "https://youtu.be/yMH9yfvhPg0?si=ULMFRRSL45KyvSWp"
+        "youtube-link": "https://youtu.be/yMH9yfvhPg0?si=ULMFRRSL45KyvSWp",
+        "personal-review": "vraiment long pour pas grand chose",
+        "personal-rating": 2,
+        "friend-review": "C'est plutôt long pour brûler une maison heureusement que les 30 dernière minutes rattrape une partie du film",
+        "friend-rating": 2,
+        "seen": "31 octobre 2026"
     },
     {
         "titre": "Papa ou t'es",
@@ -137,7 +182,12 @@
         "quote": "",
         "main-color": "#195d82",
         "letterboxd-link": "https://letterboxd.com/film/papa-ou-tes/",
-        "youtube-link": "https://youtu.be/fqyYT4_OIPM?si=YA-K8BS8AH9MiSz_"
+        "youtube-link": "https://youtu.be/fqyYT4_OIPM?si=YA-K8BS8AH9MiSz_",
+        "personal-review": "",
+        "personal-rating": null,
+        "friend-review": "Un très bon documentaire/vidéo sur la vie de nico et surtout sur tout les enfants qui ont vécu un passé similaire.",
+        "friend-rating": null,
+        "seen": "29 octobre 2026"
     },
     {
         "titre": "Les Misérables",
@@ -151,7 +201,12 @@
         "quote": "",
         "main-color": "#edeee9",
         "letterboxd-link": "https://letterboxd.com/film/les-miserables-2026/",
-        "youtube-link": "https://youtu.be/o16DusC1ZnQ?si=idT2ufFpAAYcucJg"
+        "youtube-link": "https://youtu.be/o16DusC1ZnQ?si=idT2ufFpAAYcucJg",
+        "personal-review": "pas original et donc prend aucun risque. Mieux que ce qu’on en dit mais manque de beaucoup de chose.",
+        "personal-rating": 2.5,
+        "friend-review": "Les blocus en 2026 c'est plus ce que c'était",
+        "friend-rating": 3,
+        "seen": "26 octobre 2026"
     },
     {
         "titre": "Moulin",
@@ -165,7 +220,12 @@
         "quote": "",
         "main-color": "#383431",
         "letterboxd-link": "https://letterboxd.com/film/moulin/",
-        "youtube-link": "https://youtu.be/hwf7eC7qqkI?si=ohZai_MPmeiky4Hp"
+        "youtube-link": "https://youtu.be/hwf7eC7qqkI?si=ohZai_MPmeiky4Hp",
+        "personal-review": "bon moment mais sincèrement oubliable",
+        "personal-rating": 3,
+        "friend-review": "Beaucoup de monde dans la salle pour un film qui sera oublié la semaine prochaine",
+        "friend-rating": 3.5,
+        "seen": "08 novembre 2026"
     },
     {
         "titre": "Paper Tiger",
@@ -179,7 +239,12 @@
         "quote": "All debts are paid in blood.",
         "main-color": "#926841",
         "letterboxd-link": "https://letterboxd.com/film/paper-tiger-2026/",
-        "youtube-link": "https://youtu.be/g6DqIDw8bvk?si=JzuUihmzBsJnS8c3"
+        "youtube-link": "https://youtu.be/g6DqIDw8bvk?si=JzuUihmzBsJnS8c3",
+        "personal-review": "se veut ce qu’il n'arrive pas à être",
+        "personal-rating": 3,
+        "friend-review": "La table qui se pulvérise quand il se cogne dedans j'en parlerai dans mon livre",
+        "friend-rating": 2.5,
+        "seen": "28 novembre 2026"
     },
     {
         "titre": "Primetime",
@@ -193,7 +258,12 @@
         "quote": "Are you ready to make television history?",
         "main-color": "#368dec",
         "letterboxd-link": "https://letterboxd.com/film/primetime-2026/",
-        "youtube-link": "https://youtu.be/bSLXN3WU1bg?si=gccnWQPKgpMkT6b_"
+        "youtube-link": "https://youtu.be/bSLXN3WU1bg?si=gccnWQPKgpMkT6b_",
+        "personal-review": "banger n'écoutez pas les haters il est vraiment incrr",
+        "personal-rating": 5,
+        "friend-review": "C'était plutot pas mal (masterclass) mais compliqué de mettre plus",
+        "friend-rating": 2.5,
+        "seen": "27 octobre 2026"
     },
     {
         "titre": "Street Fighter",
@@ -207,7 +277,12 @@
         "quote": "Ready. Set. Fight.",
         "main-color": "#eedd14",
         "letterboxd-link": "https://letterboxd.com/film/street-fighter-2026/",
-        "youtube-link": "https://youtu.be/6nID1TFqeYo?si=wYf4HANAktIkblk3"
+        "youtube-link": "https://youtu.be/6nID1TFqeYo?si=wYf4HANAktIkblk3",
+        "personal-review": "film sans intérêt + n'aller pas le voire en 4dx",
+        "personal-rating": 0.5,
+        "friend-review": "Une pâle copie des Schtroumpfs 2 qui a réussi a faire encore pire que ce dernier . Le seul point positif est la 4dx qui vous procure un mal de mer si intense que vous finirez par quitter la salle, mettant terme à la torture qui se produisait a l'écran.",
+        "friend-rating": 1,
+        "seen": "20 octobre 2026"
     },
     {
         "titre": "Wild Horse Nine",
@@ -221,7 +296,12 @@
         "quote": "Sometimes you’ve got to do a terrible thing for the greater good.",
         "main-color": "#ddd7cb",
         "letterboxd-link": "https://letterboxd.com/film/wild-horse-nine/",
-        "youtube-link": "https://youtu.be/Haw_sznA5aQ?si=xl6HTdS60m71V3Le"
+        "youtube-link": "https://youtu.be/Haw_sznA5aQ?si=xl6HTdS60m71V3Le",
+        "personal-review": "*mème chill guy",
+        "personal-rating": 4,
+        "friend-review": "Franchement c'est sympa mais difficile de trancher entre un 2 ou un 4",
+        "friend-rating": 3.5,
+        "seen": "7 novembre 2026"
     },
     {
         "titre": "La La Land",
@@ -235,7 +315,12 @@
         "quote": "Here’s to the fools who dream.",
         "main-color": "#6a1ad2",
         "letterboxd-link": "https://letterboxd.com/film/la-la-land/cast/",
-        "youtube-link": "https://youtu.be/0pdqf4P9MB8?si=QRyHVhWexaRjZY2d"
+        "youtube-link": "https://youtu.be/0pdqf4P9MB8?si=QRyHVhWexaRjZY2d",
+        "personal-review": "top 1 all time",
+        "personal-rating": 5,
+        "friend-review": "Une masterclass a voir dans sa vie",
+        "friend-rating": 5,
+        "seen": "13 décembre 2026"
     },
     {
         "titre": "Avengers Doomsday",
@@ -249,7 +334,12 @@
         "quote": "Meet your doom.",
         "main-color": "#4b704e",
         "letterboxd-link": "https://letterboxd.com/film/avengers-doomsday/",
-        "youtube-link": "https://youtu.be/Wb8Tq_HD4E8?si=yi713pDerFoejHVe"
+        "youtube-link": "https://youtu.be/Wb8Tq_HD4E8?si=yi713pDerFoejHVe",
+        "personal-review": "un aveux que marvel veulent arrêter le cinéma",
+        "personal-rating": 2,
+        "friend-review": "Si tu sortais sans faire de photo avec doom tu te faisais balayer askip",
+        "friend-rating": 3,
+        "seen": "16 décembre 2026"
     },
     {
         "titre": "Dune 3",
@@ -263,7 +353,12 @@
         "quote": "The epic conclusion.",
         "main-color": "#FFFED5",
         "letterboxd-link": "https://letterboxd.com/film/dune-part-three/",
-        "youtube-link": "https://youtu.be/3_9vCamtuPY?si=ix8kV-imP13C9o8o"
+        "youtube-link": "https://youtu.be/3_9vCamtuPY?si=ix8kV-imP13C9o8o",
+        "personal-review": "Anya taylor-joy tellement bien mise en valeur. Film masterclass répond parfaitement au attente. Merci Denis Villeneuve.",
+        "personal-rating": 5,
+        "friend-review": "Une masterclass pour finir une trilogie de dingue",
+        "friend-rating": 5,
+        "seen": "17 décembre 2026"
     },
     {
         "titre": "Wildwood",
@@ -277,7 +372,12 @@
         "quote": "How far would you go for those you love?",
         "main-color": "#245892",
         "letterboxd-link": "https://letterboxd.com/film/wildwood-2026/",
-        "youtube-link": "https://youtu.be/dtr5JL1zkiM?si=7mLKIM2J2Sv-_9rh"
+        "youtube-link": "https://youtu.be/dtr5JL1zkiM?si=7mLKIM2J2Sv-_9rh",
+        "personal-review": "belle perf les 16ans de stop motion, tout ce qu’il y a à dire.",
+        "personal-rating": 3,
+        "friend-review": "Le lierre c'est invasif de nos jours",
+        "friend-rating": 3.5,
+        "seen": "22 décembre 2026"
     },
     {
         "titre": "La Bola Negra",
@@ -291,6 +391,11 @@
         "quote": "",
         "main-color": "#32261a",
         "letterboxd-link": "https://letterboxd.com/film/la-bola-negra/",
-        "youtube-link": "https://youtu.be/XYNLxxH4Zdo?si=zpEFNN8Z7Bp_m1UQ"
+        "youtube-link": "https://youtu.be/XYNLxxH4Zdo?si=zpEFNN8Z7Bp_m1UQ",
+        "personal-review": "le montage du film le rend un peu trop lent sinon masterclass",
+        "personal-rating": 4.5,
+        "friend-review": "Pas très réceptif sur celui la donc il a été plutot long a regarder",
+        "friend-rating": null,
+        "seen": "23 décembre 2026"
     }
 ]

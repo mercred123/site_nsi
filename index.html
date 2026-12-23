@@ -12,9 +12,6 @@
 </head>
 
 <body>
-    <div class="film-quote">
-        <p id="film-quote"></p>
-    </div>
     <section class="carrousel">
         <div class="carousel-track"></div>
         <button class="carousel-btn prev" onclick="moveCarousel(-1)" type="button" aria-label="Film précédent">
@@ -26,17 +23,6 @@
     </section>
     <div class="film-info">
         <button id="film-title" onclick="toggleFilmPanel()"></button>
-        <div class="film-details">
-            <span id="film-year"></span>
-            <span id="film-genre"></span>
-            <span id="film-rating"></span>
-            <a id="film-letterboxd-link" href="#" target="_blank" rel="noopener noreferrer"
-                aria-label="Voir le film sur Letterboxd"><img src="letterboxd-mac-icon.png" alt="Letterboxd"></a>
-            <a id="film-youtube-link" href="#" target="_blank" rel="noopener noreferrer"
-                aria-label="Trailer sur youtube"><img src="youtube.webp" alt="Youtube"></a>
-        </div>
-        <p id="film-director"></p>
-        <p id="film-description"></p>
     </div>
     <div class="info-button">
         <button id="info-button" onclick="toggleInfo()"><i class="fa-solid fa-circle-info"></i></button>
@@ -61,10 +47,58 @@
         <img id="poster" src="">
     </div>
     <div id="film-panel-overlay" onclick="closeFilmPanel(event)">
-        <div id="film-panel">
-            <button id="close-film-panel" onclick="toggleFilmPanel()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+        <div id="film-panel" onclick="event.stopPropagation()">
+            <button id="close-film-panel" onclick="toggleFilmPanel()">×</button>
+            <div class="film-panel-content">
+                <div class="film-panel-right">
+                    <img id="film-panel-poster" src="" alt="Poster du film">
+                </div>
+                <div class="film-panel-left">
+                    <div class="film-quote">
+                        <p id="film-quote"></p>
+                    </div>
+                    <div class="film-panel-info">
+                        <div class="film-title-row">
+                            <h2 id="film-panel-title"></h2>
+                            <div class="film-links">
+                                <a id="film-letterboxd-link" target="_blank" rel="noopener noreferrer">
+                                    <img src="letterboxd-mac-icon.png" alt="Letterboxd">
+                                </a>
+                                <a id="film-youtube-link" target="_blank" rel="noopener noreferrer">
+                                    <img src="youtube.webp" alt="YouTube">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="film-details">
+                            <span id="film-year"></span>
+                            <span id="film-genre"></span>
+                            <span id="film-rating"></span>
+                        </div>
+                        <p id="film-director"></p>
+                        <p id="film-description"></p>
+                        <div class="film-reviews">
+                            <div class="reviews-heading">
+                                <h3>Les critiques :</h3>
+                            </div>
+                            <div class="review">
+                                <div class="review-header">
+                                    <h4>Mon avis</h4>
+                                    <span class="review-rating" id="personal-rating"></span>
+                                </div>
+                                <p id="film-personal-review"></p>
+                            </div>
+                            <hr class="reviews-divider">
+                            <div class="review">
+                                <div class="review-header">
+                                    <h4>Avis d'un ami</h4>
+                                    <span class="review-rating" id="friend-rating"></span>
+                                </div>
+                                <p id="film-friend-review"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <script src="scripts.js?v=1.01"></script>

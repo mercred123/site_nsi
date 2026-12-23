@@ -1,5 +1,5 @@
 let currentIndex = 0; // film actuel dans l'array (liste)
-let visualIndex = 0; // film actuel
+let visualIndex = 0; // film actuel visuellement
 let films = [];
 
 let infoTimeout;
@@ -19,9 +19,8 @@ const MAX_CLONES = 3;
 const TRANSITION_DURATION = 400;
 
 async function loadFilms() {
-  //recup films.json
   const response = await fetch("films.json");
-  films = await response.json(); //pas instant donc await
+  films = await response.json();
 
   timesomme();
   totalMovie();
@@ -30,15 +29,13 @@ async function loadFilms() {
 }
 
 function getCloneCount() {
-  //nombre de clone pour évité de demander plus de clones que tu ya de film
-  return Math.min(MAX_CLONES, films.length); //plus petite valeur entre MAX_CLONES et films.length
+  return Math.min(MAX_CLONES, films.length);
 }
 
 function getRealIndex() {
-  //ajout de clone donc index reel = visualIndex - clones
   const clones = getCloneCount();
 
-  return (visualIndex - clones + films.length) % films.length; //modulo pour garder dans l'array
+  return (visualIndex - clones + films.length) % films.length;
 }
 
 function generateCarousel() {
@@ -47,27 +44,29 @@ function generateCarousel() {
   const clones = getCloneCount();
 
   const extendedFilms = [
-    ...films.slice(-clones), //recup juste une partie de la list + clones pour carousel infini
-    ...films, // ... pour reprendre une partie d array
+    ...films.slice(-clones),
+    ...films,
     ...films.slice(0, clones),
   ];
 
   extendedFilms.forEach((film, index) => {
-    //boucle tableau
     const item = document.createElement("div");
     item.className = "carousel-item";
 
     if (index < clones || index >= clones + films.length) {
-      //vérif si clone
       item.classList.add("clone");
       item.setAttribute("aria-hidden", "true");
     }
+
+    const date = document.createElement("span");
+    date.className = "carousel-date";
+    date.textContent = film["seen"] || "";
 
     const img = document.createElement("img");
 
     img.src = `Images/${film.titre}/${film.poster}`;
     img.alt = film.titre;
-    img.loading = index === clones ? "eager" : "lazy"; //charge quand nécessaire
+    img.loading = index === clones ? "eager" : "lazy";
 
     img.addEventListener("click", () => {
       if (!item.classList.contains("active") || isTransitioning) return;
@@ -75,12 +74,14 @@ function generateCarousel() {
       openPoster(img.src, img.alt);
     });
 
+    item.appendChild(date);
     item.appendChild(img);
+
     track.appendChild(item);
   });
 
   currentIndex = 0;
-  visualIndex = clones; //premier clone donc commence index 3
+  visualIndex = clones;
 }
 
 function updateCarousel(animate = false) {
@@ -88,13 +89,12 @@ function updateCarousel(animate = false) {
   const currentItem = items[visualIndex];
 
   items.forEach((item, index) => {
-    //boucle si affiché = active
     item.classList.toggle("active", index === visualIndex);
   });
 
   track.style.transition = animate ? "" : "none";
 
-  const offset = //place mid
+  const offset =
     window.innerWidth / 2 -
     currentItem.offsetLeft -
     currentItem.offsetWidth / 2;
@@ -125,7 +125,6 @@ function moveCarousel(direction) {
 }
 
 function finishTransition() {
-  //check si clone et si oui remplace par vrai
   if (!isTransitioning) return;
 
   clearTimeout(transitionTimeout);
@@ -144,25 +143,83 @@ function finishTransition() {
   isTransitioning = false;
 }
 
+function renderReviewRating(elementId, value) {
+  const element = document.getElementById(elementId);
+
+  const rating = parseFloat(String(value ?? "").trim());
+
+  const ratingClasses = [
+    "excellent",
+    "good",
+    "average",
+    "bad",
+    "terrible",
+    "unrated",
+  ];
+
+  element.classList.remove(...ratingClasses);
+
+  if (
+    value === null ||
+    value === undefined ||
+    String(value).trim() === "" ||
+    !Number.isFinite(rating) ||
+    rating < 0 ||
+    rating > 5
+  ) {
+    element.classList.add("unrated");
+    element.innerHTML = "N/A";
+    return;
+  }
+
+  if (rating >= 4.5) {
+    element.classList.add("excellent");
+  } else if (rating >= 4) {
+    element.classList.add("good");
+  } else if (rating >= 3) {
+    element.classList.add("average");
+  } else if (rating >= 2) {
+    element.classList.add("bad");
+  } else {
+    element.classList.add("terrible");
+  }
+
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating % 1 >= 0.5;
+
+  let stars = "";
+
+  for (let i = 0; i < 5; i++) {
+    if (i < fullStars) {
+      stars += '<i class="fa-solid fa-star"></i>';
+    } else if (i === fullStars && hasHalfStar) {
+      stars += '<i class="fa-solid fa-star-half-stroke"></i>';
+    } else {
+      stars += '<i class="fa-solid fa-star empty"></i>';
+    }
+  }
+
+  element.innerHTML = `
+    ${stars}
+    <span class="rating-number">${rating}/5</span>
+  `;
+}
+
 function updateFilmInfo() {
   const film = films[currentIndex];
 
-  const info = document.querySelector(".film-info");
   const ratingElement = document.getElementById("film-rating");
   const quoteElement = document.getElementById("film-quote");
+  const panelPoster = document.getElementById("film-panel-poster");
 
   clearTimeout(infoTimeout);
 
   document.documentElement.style.setProperty(
-    //couleur fond selon film
     "--film-color",
     film["main-color"] || "#132819",
   );
 
-  const rating = parseFloat(
-    String(film.note ?? "") // recup, check si vide ou pas, stringify, enleve espace, puis nombre decimal
-      .trim(),
-  );
+  const rating = parseFloat(String(film.note ?? "").trim());
 
   ratingElement.innerHTML = Number.isFinite(rating)
     ? `<i class="fa-solid fa-star"></i> ${rating}/5`
@@ -177,9 +234,9 @@ function updateFilmInfo() {
     "unrated",
   ];
 
-  ratingElement.classList.remove(...ratingClasses); //retire ce qu'il y avait avant
+  ratingElement.classList.remove(...ratingClasses);
 
-  if (!Number.isFinite(rating)) {
+  if (!Number.isFinite(rating) || rating < 0 || rating > 5) {
     ratingElement.classList.add("unrated");
   } else if (rating >= 4.5) {
     ratingElement.classList.add("excellent");
@@ -194,9 +251,21 @@ function updateFilmInfo() {
   }
 
   infoTimeout = setTimeout(() => {
-    //wait pour éviter conflits
     document.getElementById("film-title").textContent = film.titre || "";
+
+    document.getElementById("film-panel-title").textContent = film.titre || "";
+
+    if (film.poster) {
+      panelPoster.src = `Images/${film.titre}/${film.poster}`;
+      panelPoster.alt = `Poster de ${film.titre}`;
+      panelPoster.style.display = "block";
+    } else {
+      panelPoster.removeAttribute("src");
+      panelPoster.style.display = "none";
+    }
+
     document.getElementById("film-year").textContent = film.annee || "";
+
     document.getElementById("film-genre").textContent = film.genre || "";
 
     document.getElementById("film-director").textContent =
@@ -207,27 +276,42 @@ function updateFilmInfo() {
 
     quoteElement.textContent = film.quote?.trim() || "";
 
-    const letterboxdUrl = film["letterboxd-link"];
-    const hasLetterboxd = letterboxdUrl?.startsWith("https://letterboxd.com/"); //check link
+    document.getElementById("film-personal-review").textContent =
+      film["personal-review"] || "";
 
-    letterboxdLink.href = hasLetterboxd ? letterboxdUrl : "#"; //si link pas bon pas de link
+    document.getElementById("film-friend-review").textContent =
+      film["friend-review"] || "";
+
+    renderReviewRating("personal-rating", film["personal-rating"]);
+
+    renderReviewRating("friend-rating", film["friend-rating"]);
+
+    const letterboxdUrl = film["letterboxd-link"];
+
+    const hasLetterboxd =
+      typeof letterboxdUrl === "string" &&
+      /^https:\/\/letterboxd\.com\//i.test(letterboxdUrl);
+
+    letterboxdLink.href = hasLetterboxd ? letterboxdUrl : "#";
     letterboxdLink.style.display = hasLetterboxd ? "inline-flex" : "none";
 
     const youtubeUrl = film["youtube-link"];
 
     const hasYoutube =
-      youtubeUrl?.startsWith("https://youtu.be/") ||
-      youtubeUrl?.startsWith("https://www.youtube.com/") ||
-      youtubeUrl?.startsWith("https://youtube.com/");
+      (typeof youtubeUrl === "string" &&
+        /^https:\/\/(www\.)?youtube\.com\//i.test(youtubeUrl)) ||
+      (typeof youtubeUrl === "string" &&
+        /^https:\/\/youtu\.be\//i.test(youtubeUrl));
 
     youtubeLink.href = hasYoutube ? youtubeUrl : "#";
     youtubeLink.style.display = hasYoutube ? "inline-flex" : "none";
+
     youtubeLink.target = "_blank";
+    youtubeLink.rel = "noopener noreferrer";
   }, 200);
 }
 
 carousel.addEventListener(
-  //touch mobile
   "touchstart",
   (event) => {
     touchX = event.changedTouches[0].screenX;
@@ -237,24 +321,21 @@ carousel.addEventListener(
 );
 
 carousel.addEventListener(
-  //difference entre start et quand lache
   "touchend",
   (event) => {
     const diffX = touchX - event.changedTouches[0].screenX;
     const diffY = touchY - event.changedTouches[0].screenY;
 
     if (Math.abs(diffX) < 50 || Math.abs(diffX) < Math.abs(diffY)) {
-      //petit mouv ou vertical pas pris en compte
       return;
     }
 
-    moveCarousel(diffX > 0 ? 1 : -1); //si différence positive = swipe
+    moveCarousel(diffX > 0 ? 1 : -1);
   },
-  { passive: true }, //= ne va pas bloquer le scroll (browser)
+  { passive: true },
 );
 
 function toggleInfo() {
-  //toggle menu info
   const menu = document.getElementById("info-overlay");
   const button = document.getElementById("info-button");
 
@@ -264,13 +345,12 @@ function toggleInfo() {
 }
 
 function timesomme() {
-  //temps film
   let totalMinutes = 0;
 
   films.forEach((film) => {
     const time = film.time || "";
 
-    const hours = parseInt(time.match(/(\d+)\s*h/i)?.[1] || 0); //parse bien
+    const hours = parseInt(time.match(/(\d+)\s*h/i)?.[1] || 0);
     const minutes = parseInt(time.match(/(\d+)\s*min/i)?.[1] || 0);
 
     totalMinutes += hours * 60 + minutes;
@@ -284,7 +364,6 @@ function timesomme() {
 }
 
 function totalMovie() {
-  //nombre
   document.getElementById("total-movie").textContent = films.length;
 }
 
@@ -308,6 +387,7 @@ function toggleFilmPanel() {
   const panel = document.getElementById("film-panel-overlay");
 
   panel.classList.toggle("open");
+
   document.body.style.overflow = panel.classList.contains("open")
     ? "hidden"
     : "";
@@ -320,30 +400,28 @@ function closeFilmPanel(event) {
 }
 
 track.addEventListener("transitionend", (event) => {
-  //quand transition fini check si clone et replace par vrai
   if (event.target === track && event.propertyName === "transform") {
     finishTransition();
   }
 });
 
 document.getElementById("poster-overlay").addEventListener("click", (event) => {
-  //close poster si click autre part
   if (event.target.id === "poster-overlay") {
     closePoster();
   }
 });
 
 document.addEventListener("keydown", (event) => {
-  // close poster
   if (event.key === "Escape") {
     closePoster();
+
     document.getElementById("film-panel-overlay").classList.remove("open");
+
     document.body.style.overflow = "";
   }
 });
 
 window.addEventListener("resize", () => {
-  //recentre si resize par le browser
   updateCarousel(false);
 });
 
