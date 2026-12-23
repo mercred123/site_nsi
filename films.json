@@ -264,5 +264,33 @@
         "main-color": "#FFFED5",
         "letterboxd-link": "https://letterboxd.com/film/dune-part-three/",
         "youtube-link": "https://youtu.be/3_9vCamtuPY?si=ix8kV-imP13C9o8o"
+    },
+    {
+        "titre": "Wildwood",
+        "poster": "Wildwood.jpg",
+        "annee": 2026,
+        "genre": "Animation/Adventure/Fantasy",
+        "note": "4.4/5",
+        "time": "2h 12mins",
+        "realisateur": "Travis Knight",
+        "description": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue’s abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+        "quote": "How far would you go for those you love?",
+        "main-color": "#245892",
+        "letterboxd-link": "https://letterboxd.com/film/wildwood-2026/",
+        "youtube-link": "https://youtu.be/dtr5JL1zkiM?si=7mLKIM2J2Sv-_9rh"
+    },
+    {
+        "titre": "La Bola Negra",
+        "poster": "La Bola Negra.jpg",
+        "annee": 2026,
+        "genre": "Drama/War",
+        "note": "4.4/5",
+        "time": "2h 39mins",
+        "realisateur": "Javier Ambrossi, Javier Calvo",
+        "description": "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy.",
+        "quote": "",
+        "main-color": "#32261a",
+        "letterboxd-link": "https://letterboxd.com/film/la-bola-negra/",
+        "youtube-link": "https://youtu.be/XYNLxxH4Zdo?si=zpEFNN8Z7Bp_m1UQ"
     }
 ]
